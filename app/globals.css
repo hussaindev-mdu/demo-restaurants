@@ -1,0 +1,145 @@
+@import "tailwindcss";
+
+/*
+ * Palette
+ * --bg is the colour sampled from the first hero frame (lib/frames-manifest.json),
+ * injected on <html> in app/layout.tsx so the frame sequence has no visible edges.
+ */
+:root {
+  --bg: #0f0e0a;
+  --surface: #1a1512;
+  --cream: #fff6e9;
+  --amber: #f5a623;
+  --tomato: #e0402b;
+  --veg: #1f9d55;
+  --nonveg: #a5361c;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: #231c17;
+  --color-cream: var(--cream);
+  --color-amber: var(--amber);
+  --color-amber-deep: #d98c0f;
+  --color-tomato: var(--tomato);
+  --color-veg: var(--veg);
+  --color-nonveg: var(--nonveg);
+  --color-line: rgb(255 246 233 / 0.1);
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    background: var(--bg);
+    color: rgb(255 246 233 / 0.7);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: rgb(255 246 233 / 0.92);
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--amber);
+    color: var(--bg);
+  }
+  :focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  /* anchor targets clear the fixed nav */
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+}
+
+@layer components {
+  .label {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  .container-x {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .container-x {
+      padding-inline: 2.5rem;
+    }
+  }
+  /* subtle film grain over warm surfaces, no glows */
+  .warm-surface {
+    background:
+      radial-gradient(120% 80% at 20% 0%, rgb(245 166 35 / 0.06), transparent 60%),
+      var(--surface);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Hero: the sticky stage is a size container so the poster can mirror the canvas geometry */
+.hero-stage {
+  container-type: size;
+}
+.hero-poster {
+  /* mirrors frameRect(): min(cover, burgerFit, heightFit below the 4rem nav) */
+  width: min(max(100cqw, calc(100cqh * var(--ar))), 150cqw, calc((100cqh - 4rem) * var(--ar)));
+  height: auto;
+  top: calc(4rem + (100cqh - 4rem) * 0.5);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+}
+@media (max-width: 767.98px) {
+  .hero-poster {
+    top: calc(4rem + (100cqh - 4rem) * 0.32);
+  }
+}
+
+@keyframes cue {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
